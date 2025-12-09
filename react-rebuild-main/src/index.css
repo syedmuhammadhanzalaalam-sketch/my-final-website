@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@layer base {
+  :root {
+    --background: 30 6% 96%;
+    --foreground: 20 14% 8%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 20 14% 8%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 14% 8%;
+
+    --primary: 20 14% 8%;
+    --primary-foreground: 30 6% 96%;
+
+    --secondary: 30 6% 96%;
+    --secondary-foreground: 20 14% 8%;
+
+    --muted: 30 6% 93%;
+    --muted-foreground: 24 5% 45%;
+
+    --accent: 36 77% 49%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 30 6% 85%;
+    --input: 30 6% 85%;
+    --ring: 36 77% 49%;
+
+    --radius: 0.75rem;
+
+    /* Custom colors */
+    --amber-500: 36 91% 50%;
+    --amber-600: 32 95% 44%;
+    --amber-700: 26 90% 37%;
+    --stone-50: 60 9% 98%;
+    --stone-100: 60 5% 96%;
+    --stone-200: 20 6% 90%;
+    --stone-300: 24 6% 83%;
+    --stone-400: 24 5% 64%;
+    --stone-500: 25 5% 45%;
+    --stone-600: 33 5% 32%;
+    --stone-700: 30 6% 25%;
+    --gray-800: 224 71% 4%;
+    --gray-900: 221 39% 11%;
+    --gray-950: 224 71% 4%;
+    --emerald-500: 160 84% 39%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+@layer utilities {
+  /* Custom Animations */
+  @keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+  }
+
+  @keyframes shine {
+    0% { background-position: 200% center; }
+    100% { background-position: -200% center; }
+  }
+
+  @keyframes weave {
+    0% { width: 0%; }
+    100% { width: 100%; }
+  }
+
+  @keyframes scanline {
+    0% { top: 0%; opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes blinkCursor {
+    0% { opacity: 1; }
+    50% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+
+  @keyframes slideReviews {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .bg-shine {
+    background: linear-gradient(to right, #a8a29e 20%, #f5f5f4 40%, #f5f5f4 60%, #a8a29e 80%);
+    background-size: 200% auto;
+    animation: shine 3s linear infinite;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .animate-weave {
+    animation: weave 2.5s ease-in-out forwards;
+  }
+
+  .animate-scan {
+    animation: scanline 3s linear infinite;
+  }
+
+  .animate-fadeInUp {
+    animation: fadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    opacity: 0;
+  }
+
+  .animate-slide-reviews {
+    animation: slideReviews 50s linear infinite;
+    animation-play-state: running;
+  }
+
+  .animate-slide-reviews:hover {
+    animation-play-state: paused;
+  }
+
+  .intro-vignette {
+    background: radial-gradient(circle at center, rgba(255,255,255,0.08) 0%, rgba(0,0,0,0.85) 80%);
+  }
+
+  .typewriter-text::after {
+    content: '';
+    display: inline-block;
+    width: 2px;
+    height: 1.2em;
+    margin-left: 6px;
+    background: currentColor;
+    animation: blinkCursor 1s steps(1) infinite;
+    vertical-align: bottom;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
